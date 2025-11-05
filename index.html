@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Essabijoux Chic</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.png') }}">
+</head>
+
+<body>
+  <!-- Header -->
+  <header id="Header">
+    <a href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='images/canva5.png') }}" alt="Essabijoux Logo" class="logo">
+    </a>
+    <nav>
+      <ul id="navbar">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li class="dropdown">
+          <a href="#">SHOP <span class="arrow">&#9662;</span></a>
+          <ul class="dropdown-menu">
+            <li><a href="{{ url_for('braclet') }}">Bracelets</a></li>
+            <li><a href="{{ url_for('colliers') }}">Colliers</a></li>
+            <li><a href="{{ url_for('boucle') }}">Boucles d’oreilles</a></li>
+            <li><a href="{{ url_for('All') }}">ALL</a></li>
+          </ul>
+        </li>
+        <li><a href="{{ url_for('blog') }}">Blog</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div id="cart-icon">
+      <i class="fas fa-shopping-cart"></i>
+      <span id="cart-count">0</span>
+      <span id="cart-total">0 DH</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="{{ url_for('static', filename='images/hand.png') }}" alt="Bijoux fond élégant">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <p class="sub-title">ESSABIJOUXCHIC.COM</p>
+      <h1>Coopérative <br>EssaBijoux Chic</h1>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section id="collections-preview">
+    <h2>Nos Collections</h2>
+    <p class="section-subtitle">Découvrez l’élégance artisanale — en argent & pierres naturelles</p>
+    <div class="collections-grid">
+      <a href="{{ url_for('colliers') }}" class="collection-item">
+        <img src="{{ url_for('static', filename='images/collier 1.png') }}" alt="Colliers">
+        <span>Colliers</span>
+      </a>
+      <a href="{{ url_for('braclet') }}" class="collection-item">
+        <img src="{{ url_for('static', filename='images/braclet4.png') }}" alt="Bracelets">
+        <span>Bracelets</span>
+      </a>
+      <a href="{{ url_for('boucle') }}" class="collection-item">
+        <img src="{{ url_for('static', filename='images/boucle1 (2).png') }}" alt="Boucles d’oreilles">
+        <span>Boucles d’oreilles</span>
+      </a>
+      <a href="{{ url_for('All') }}" class="collection-item">
+        <img src="{{ url_for('static', filename='images/dague.png') }}" alt="Tous les bijoux">
+        <span>Tout</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section id="our-story">
+    <div class="story-content">
+      <div class="story-text">
+        <h2>Notre Histoire</h2>
+        <p>
+          Essa Bijoux Chic est née du savoir-faire ancestral des femmes artisans de la région d’Essaouira.
+          Chaque pièce est façonnée à la main, avec passion, en utilisant de l’argent pur et des pierres semi-précieuses soigneusement sélectionnées.
+          Notre mission ? Valoriser l’artisanat marocain et offrir des bijoux uniques, élégants et durables.
+        </p>
+        <a href="{{ url_for('about') }}" class="btn-story">En savoir plus</a>
+      </div>
+      <div class="story-image">
+        <img src="{{ url_for('static', filename='images/artisant3.jpg') }}" alt="Artisanes en train de créer un bijou">
+      </div>
+    </div>
+  </section>
+
+  <!-- Coup de cœur -->
+  <div class="section-title">
+    <h2>Coup de cœur</h2>
+  </div>
+  <section class="product-section">
+    {% for product in ['braclet3.png', 'BOUCLE3.png', 'collier5.png', 'braclet13.png', 'collier 1.png', 'braclet5.png', 'braclet8.png', 'boucle6.png'] %}
+    {% set names = {
+      'braclet3.png':'Tajdiget Bracelet',
+      'BOUCLE3.png':'Tajdiget Boucle',
+      'collier5.png':'Tajdiget Collier',
+      'braclet13.png':'Bracelet Élégant',
+      'collier 1.png':'Collier Prestige',
+      'braclet5.png':'Bracelet Classique',
+      'braclet8.png':'Bracelet Chic',
+      'boucle6.png':'Boucle Élégante'
+    } %}
+    {% set prices = {
+      'braclet3.png':230,
+      'BOUCLE3.png':180,
+      'collier5.png':350,
+      'braclet13.png':250,
+      'collier 1.png':400,
+      'braclet5.png':200,
+      'braclet8.png':220,
+      'boucle6.png':150
+    } %}
+    <div class="product-card">
+      <div class="image-container">
+        <img src="{{ url_for('static', filename='images/' + product) }}" alt="{{ names[product] }}">
+      </div>
+      <p class="category">COLLIERS, FEMMES, HOMMES</p>
+      <h3>{{ names[product] }}</h3>
+      <p class="price">DH {{ prices[product] }}</p>
+      <!-- Link to checkout with product name and price (URL encoded by url_for) -->
+      <a class="btn" href="{{ url_for('checkout', product_name=names[product], product_price=prices[product]) }}">ACHETER MAINTENANT</a>
+    </div>
+    {% endfor %}
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter">
+    <div class="newsletter-content">
+      <h2>Recevez <span>-10%</span> sur votre première commande</h2>
+      <p>Abonnez-vous à notre newsletter pour ne rien rater.</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Votre adresse e-mail" required>
+        <button type="submit">S'inscrire</button>
+      </form>
+
+      <div class="newsletter-icons">
+        <div class="icon-block">
+          <img src="{{ url_for('static', filename='images/lock1.png') }}" alt="Paiement sécurisé">
+          <p>Paiement sécurisé</p>
+        </div>
+        <div class="icon-block">
+          <img src="{{ url_for('static', filename='images/download13.png') }}" alt="Livraison locale">
+          <p>Livraison locale</p>
+        </div>
+        <div class="icon-block">
+          <img src="{{ url_for('static', filename='images/Rotate1.png') }}" alt="Retours faciles">
+          <p>Retours faciles</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="instagram-section">
+      <p class="follow-text">Follow Us <a href="https://instagram.com/essabijouxchic" class="insta-handle">@essabijoux-chic</a></p>
+      <div class="insta-gallery">
+        {% for img in ['deco.png', 'collier23.png', 'artisant4.jpg', 'collier24.png', 'artisant3.jpg', 'braclet10.png'] %}
+          <img src="{{ url_for('static', filename='images/' + img) }}" alt="Instagram image">
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__col">
+        <h3>Essa Bijoux Chic</h3>
+        <p>Bijoux artisanaux en argent pur, faits main à Essaouira. Inspirés de la tradition et de la beauté marocaine.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Liens rapides</h4>
+        <ul>
+          <li><a href="{{ url_for('home') }}">Home</a></li>
+          <li><a href="{{ url_for('home') }}">SHOP</a></li>
+          <li><a href="{{ url_for('blog') }}">BLOG</a></li>
+          <li><a href="{{ url_for('about') }}">About</a></li>
+          <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Contact</h4>
+        <p><strong>📍</strong> Complexe Argana, Essaouira</p>
+        <p><strong>📞</strong> +212 6 57 20 64 99</p>
+        <p><strong>✉</strong> <a href="mailto:essabi_abdelhafid@hotmail.fr">essabi_abdelhafid@hotmail.fr</a></p>
+        <p><strong>📷</strong> <a href="https://instagram.com/essabijouxchic" target="_blank">@essabijouxchic</a></p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Notre Boutique</h4>
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!..." width="100%" height="160" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; 2025 Essa Bijoux Chic – Bijoux artisanaux faits main à Essaouira 🇲🇦</p>
+    </div>
+
+    <div class="theme-toggle">
+      <label class="switch">
+        <input type="checkbox" id="footerDarkToggle">
+        <span class="slider round"></span>
+      </label>
+      <span>Dark Mode Footer</span>
+    </div>
+
+    <script>
+      const footerToggle = document.getElementById('footerDarkToggle');
+      const footer = document.querySelector('.footer');
+      footerToggle.addEventListener('change', function () {
+        footer.classList.toggle('dark', this.checked);
+      });
+    </script>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
